@@ -1,0 +1,8 @@
+/dist/
+/bin/
+/licenses/
+/.pimodash/
+/.idea/
+.DS_Store
+*.test
+*.out
