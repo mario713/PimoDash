@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package pimodash.v1;
+
+import "buf/validate/validate.proto";
+
+message Point {
+  int32 x = 1 [(buf.validate.field).int32 = {
+    gte: -32768
+    lte: 32767
+  }];
+  int32 y = 2 [(buf.validate.field).int32 = {
+    gte: -32768
+    lte: 32767
+  }];
+}
+
+message Rect {
+  int32 x = 1 [(buf.validate.field).int32 = {
+    gte: -32768
+    lte: 32767
+  }];
+  int32 y = 2 [(buf.validate.field).int32 = {
+    gte: -32768
+    lte: 32767
+  }];
+  uint32 width = 3 [(buf.validate.field).uint32 = {
+    gt: 0
+    lte: 32767
+  }];
+  uint32 height = 4 [(buf.validate.field).uint32 = {
+    gt: 0
+    lte: 32767
+  }];
+}
+
+message Rgb {
+  uint32 red = 1 [(buf.validate.field).uint32.lte = 255];
+  uint32 green = 2 [(buf.validate.field).uint32.lte = 255];
+  uint32 blue = 3 [(buf.validate.field).uint32.lte = 255];
+}
+
+enum Ink {
+  INK_UNSPECIFIED = 0;
+  INK_BLACK = 1;
+  INK_WHITE = 2;
+  INK_YELLOW = 3;
+  INK_RED = 4;
+  INK_BLUE = 5;
+  INK_GREEN = 6;
+  INK_ORANGE = 7;
+}
+
+message Paint {
+  oneof kind {
+    option (buf.validate.oneof).required = true;
+    Ink ink = 1 [(buf.validate.field).enum = {
+      defined_only: true
+      not_in: [0]
+    }];
+    Rgb rgb = 2;
+  }
+}
+
+message Stroke {
+  Paint paint = 1 [(buf.validate.field).required = true];
+  float width = 2 [(buf.validate.field).float = {
+    gt: 0
+    lte: 1024
+    finite: true
+  }];
+}
+
+enum Fit {
+  FIT_UNSPECIFIED = 0;
+  FIT_CONTAIN = 1;
+  FIT_COVER = 2;
+  FIT_STRETCH = 3;
+  FIT_NONE = 4;
+}
+
+enum Dither {
+  DITHER_UNSPECIFIED = 0;
+  DITHER_FLOYD_STEINBERG = 1;
+  DITHER_ATKINSON = 2;
+  DITHER_BAYER = 3;
+  DITHER_NONE = 4;
+}
+
+enum Rotation {
+  ROTATION_UNSPECIFIED = 0;
+  ROTATION_0 = 1;
+  ROTATION_90 = 2;
+  ROTATION_180 = 3;
+  ROTATION_270 = 4;
+}
+
+enum Speed {
+  SPEED_UNSPECIFIED = 0;
+  SPEED_NORMAL = 1;
+  SPEED_MEDIUM = 2;
+  SPEED_FAST = 3;
+}
+
+enum Button {
+  BUTTON_UNSPECIFIED = 0;
+  BUTTON_A = 1;
+  BUTTON_B = 2;
+  BUTTON_C = 3;
+  BUTTON_D = 4;
+}
+
+message RenderOptions {
+  Dither dither = 1 [(buf.validate.field).enum.defined_only = true];
+  optional float saturation = 2 [(buf.validate.field).float = {
+    gte: 0
+    lte: 1
+    finite: true
+  }];
+}

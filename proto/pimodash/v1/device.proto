@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package pimodash.v1;
+
+import "pimodash/v1/types.proto";
+
+service DeviceService {
+  rpc GetDeviceInfo(GetDeviceInfoRequest) returns (GetDeviceInfoResponse);
+}
+
+message GetDeviceInfoRequest {}
+
+message GetDeviceInfoResponse {
+  HostInfo host = 1;
+  DisplayInfo display = 2;
+  Capabilities capabilities = 3;
+  ServiceInfo service = 4;
+}
+
+message HostInfo {
+  string model = 1;
+  string revision = 2;
+  string soc = 3;
+  string serial = 4;
+  uint64 memory_total_bytes = 5;
+  string os = 6;
+  string kernel = 7;
+  string architecture = 8;
+  string hostname = 9;
+  optional double cpu_temperature_celsius = 10;
+}
+
+enum DetectionSource {
+  DETECTION_SOURCE_UNSPECIFIED = 0;
+  DETECTION_SOURCE_EEPROM = 1;
+  DETECTION_SOURCE_CONFIG = 2;
+  DETECTION_SOURCE_MOCK = 3;
+}
+
+message PaletteEntry {
+  Ink ink = 1;
+  Rgb nominal = 2;
+  Rgb measured = 3;
+}
+
+message DisplayInfo {
+  string model = 1;
+  string name = 2;
+  string controller = 3;
+  uint32 width = 4;
+  uint32 height = 5;
+  repeated PaletteEntry palette = 6;
+  DetectionSource detection_source = 7;
+  optional uint32 eeprom_variant = 8;
+  string eeprom_variant_name = 9;
+  string pcb_revision = 10;
+  string eeprom_written_at = 11;
+}
+
+message Capabilities {
+  bool led = 1;
+  repeated Button buttons = 2;
+  bool partial_refresh = 3;
+  repeated Speed speeds = 4;
+  repeated Ink border_inks = 5;
+}
+
+message ServiceInfo {
+  string version = 1;
+  string api_version = 2;
+  string commit = 3;
+  string go_version = 4;
+}

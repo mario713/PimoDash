@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package pimodash.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "pimodash/v1/types.proto";
+
+service PeripheralService {
+  rpc SetLed(SetLedRequest) returns (SetLedResponse);
+  rpc BlinkLed(BlinkLedRequest) returns (BlinkLedResponse);
+  rpc WatchButtons(WatchButtonsRequest) returns (stream WatchButtonsResponse);
+}
+
+message SetLedRequest {
+  bool on = 1;
+}
+
+message SetLedResponse {}
+
+message BlinkLedRequest {
+  google.protobuf.Duration on_time = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).duration = {
+      gte: {nanos: 10000000}
+      lte: {seconds: 3600}
+    }
+  ];
+  google.protobuf.Duration off_time = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).duration = {
+      gte: {nanos: 10000000}
+      lte: {seconds: 3600}
+    }
+  ];
+  uint32 count = 3 [(buf.validate.field).uint32.lte = 100000];
+}
+
+message BlinkLedResponse {}
+
+enum ButtonAction {
+  BUTTON_ACTION_UNSPECIFIED = 0;
+  BUTTON_ACTION_PRESSED = 1;
+  BUTTON_ACTION_RELEASED = 2;
+}
+
+message ButtonEvent {
+  Button button = 1;
+  ButtonAction action = 2;
+  google.protobuf.Timestamp time = 3;
+}
+
+message WatchButtonsRequest {}
+
+message WatchButtonsResponse {
+  ButtonEvent event = 1;
+}

@@ -1,0 +1,278 @@
+syntax = "proto3";
+
+package pimodash.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "pimodash/v1/types.proto";
+
+service DisplayService {
+  rpc GetDisplayState(GetDisplayStateRequest) returns (GetDisplayStateResponse);
+  rpc Clear(ClearRequest) returns (ClearResponse);
+  rpc Draw(DrawRequest) returns (DrawResponse);
+  rpc Refresh(RefreshRequest) returns (RefreshResponse);
+  rpc ShowImage(ShowImageRequest) returns (ShowImageResponse);
+  rpc SetOrientation(SetOrientationRequest) returns (SetOrientationResponse);
+  rpc SetBorder(SetBorderRequest) returns (SetBorderResponse);
+  rpc GetPreview(GetPreviewRequest) returns (GetPreviewResponse);
+  rpc WatchDisplay(WatchDisplayRequest) returns (stream WatchDisplayResponse);
+}
+
+message DisplayState {
+  Rotation rotation = 1;
+  bool flip_horizontal = 2;
+  bool flip_vertical = 3;
+  uint32 canvas_width = 4;
+  uint32 canvas_height = 5;
+  Ink border = 6;
+  bool refreshing = 7;
+  bool refresh_pending = 8;
+  uint64 last_refresh_id = 9;
+  google.protobuf.Timestamp last_refresh_time = 10;
+}
+
+message GetDisplayStateRequest {}
+
+message GetDisplayStateResponse {
+  DisplayState state = 1;
+}
+
+message ClearRequest {
+  Paint paint = 1;
+}
+
+message ClearResponse {}
+
+enum HorizontalAlign {
+  HORIZONTAL_ALIGN_UNSPECIFIED = 0;
+  HORIZONTAL_ALIGN_LEFT = 1;
+  HORIZONTAL_ALIGN_CENTER = 2;
+  HORIZONTAL_ALIGN_RIGHT = 3;
+}
+
+enum VerticalAlign {
+  VERTICAL_ALIGN_UNSPECIFIED = 0;
+  VERTICAL_ALIGN_TOP = 1;
+  VERTICAL_ALIGN_MIDDLE = 2;
+  VERTICAL_ALIGN_BOTTOM = 3;
+}
+
+enum BuiltinFont {
+  BUILTIN_FONT_UNSPECIFIED = 0;
+  BUILTIN_FONT_REGULAR = 1;
+  BUILTIN_FONT_BOLD = 2;
+  BUILTIN_FONT_ITALIC = 3;
+  BUILTIN_FONT_BOLD_ITALIC = 4;
+  BUILTIN_FONT_MONO = 5;
+  BUILTIN_FONT_MONO_BOLD = 6;
+}
+
+message Font {
+  oneof source {
+    option (buf.validate.oneof).required = true;
+    BuiltinFont builtin = 1 [(buf.validate.field).enum = {
+      defined_only: true
+      not_in: [0]
+    }];
+    string asset_id = 2 [(buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9._-]{0,63}$"];
+  }
+}
+
+message DrawRect {
+  option (buf.validate.message).cel = {
+    id: "draw_rect.fill_or_stroke"
+    message: "fill or stroke must be set"
+    expression: "has(this.fill) || has(this.stroke)"
+  };
+
+  Rect bounds = 1 [(buf.validate.field).required = true];
+  Paint fill = 2;
+  Stroke stroke = 3;
+  float corner_radius = 4 [(buf.validate.field).float = {
+    gte: 0
+    lte: 16384
+    finite: true
+  }];
+}
+
+message DrawEllipse {
+  option (buf.validate.message).cel = {
+    id: "draw_ellipse.fill_or_stroke"
+    message: "fill or stroke must be set"
+    expression: "has(this.fill) || has(this.stroke)"
+  };
+
+  Rect bounds = 1 [(buf.validate.field).required = true];
+  Paint fill = 2;
+  Stroke stroke = 3;
+}
+
+message DrawLine {
+  repeated Point points = 1 [(buf.validate.field).repeated = {
+    min_items: 2
+    max_items: 4096
+  }];
+  Stroke stroke = 2 [(buf.validate.field).required = true];
+}
+
+message DrawPolygon {
+  option (buf.validate.message).cel = {
+    id: "draw_polygon.fill_or_stroke"
+    message: "fill or stroke must be set"
+    expression: "has(this.fill) || has(this.stroke)"
+  };
+
+  repeated Point points = 1 [(buf.validate.field).repeated = {
+    min_items: 3
+    max_items: 4096
+  }];
+  Paint fill = 2;
+  Stroke stroke = 3;
+}
+
+message DrawText {
+  string text = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 16384
+  }];
+  Point position = 2 [(buf.validate.field).required = true];
+  Font font = 3;
+  float size = 4 [(buf.validate.field).float = {
+    gt: 0
+    lte: 2048
+    finite: true
+  }];
+  Paint paint = 5 [(buf.validate.field).required = true];
+  HorizontalAlign horizontal_align = 6 [(buf.validate.field).enum.defined_only = true];
+  VerticalAlign vertical_align = 7 [(buf.validate.field).enum.defined_only = true];
+  float max_width = 8 [(buf.validate.field).float = {
+    gte: 0
+    lte: 32767
+    finite: true
+  }];
+  float line_spacing = 9 [(buf.validate.field).float = {
+    gte: 0
+    lte: 10
+    finite: true
+  }];
+}
+
+message DrawImage {
+  oneof source {
+    option (buf.validate.oneof).required = true;
+    string asset_id = 1 [(buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9._-]{0,63}$"];
+    bytes data = 2 [(buf.validate.field).bytes.min_len = 1];
+  }
+  Rect dest = 3;
+  Fit fit = 4 [(buf.validate.field).enum.defined_only = true];
+}
+
+message DrawOp {
+  oneof op {
+    option (buf.validate.oneof).required = true;
+    DrawRect rect = 1;
+    DrawEllipse ellipse = 2;
+    DrawLine line = 3;
+    DrawPolygon polygon = 4;
+    DrawText text = 5;
+    DrawImage image = 6;
+  }
+}
+
+message DrawRequest {
+  repeated DrawOp ops = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1024
+  }];
+  bool antialias = 2;
+}
+
+message DrawResponse {}
+
+enum RefreshState {
+  REFRESH_STATE_UNSPECIFIED = 0;
+  REFRESH_STATE_QUEUED = 1;
+  REFRESH_STATE_STARTED = 2;
+  REFRESH_STATE_COMPLETED = 3;
+  REFRESH_STATE_FAILED = 4;
+  REFRESH_STATE_SUPERSEDED = 5;
+}
+
+message RefreshRequest {
+  Rect region = 1;
+  Speed speed = 2 [(buf.validate.field).enum.defined_only = true];
+  bool wait = 3;
+  RenderOptions render = 4;
+}
+
+message RefreshResponse {
+  uint64 refresh_id = 1;
+  RefreshState state = 2;
+}
+
+message ShowImageRequest {
+  oneof source {
+    option (buf.validate.oneof).required = true;
+    string asset_id = 1 [(buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9._-]{0,63}$"];
+    bytes data = 2 [(buf.validate.field).bytes.min_len = 1];
+  }
+  Fit fit = 3 [(buf.validate.field).enum.defined_only = true];
+  Paint background = 4;
+  RenderOptions render = 5;
+  Speed speed = 6 [(buf.validate.field).enum.defined_only = true];
+  bool wait = 7;
+}
+
+message ShowImageResponse {
+  uint64 refresh_id = 1;
+  RefreshState state = 2;
+}
+
+message SetOrientationRequest {
+  Rotation rotation = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  bool flip_horizontal = 2;
+  bool flip_vertical = 3;
+}
+
+message SetOrientationResponse {
+  uint32 canvas_width = 1;
+  uint32 canvas_height = 2;
+}
+
+message SetBorderRequest {
+  Ink ink = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+}
+
+message SetBorderResponse {}
+
+message GetPreviewRequest {
+  RenderOptions render = 1;
+}
+
+message GetPreviewResponse {
+  bytes png = 1;
+  uint32 width = 2;
+  uint32 height = 3;
+}
+
+message DisplayEvent {
+  uint64 refresh_id = 1;
+  RefreshState state = 2;
+  google.protobuf.Timestamp time = 3;
+  string error = 4;
+  uint64 superseded_by = 5;
+  google.protobuf.Duration duration = 6;
+}
+
+message WatchDisplayRequest {}
+
+message WatchDisplayResponse {
+  DisplayEvent event = 1;
+}
