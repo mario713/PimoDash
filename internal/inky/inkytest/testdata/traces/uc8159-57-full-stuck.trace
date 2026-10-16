@@ -1,0 +1,104 @@
+set reset 0
+sleep 100000000
+set reset 1
+sleep 1100000000
+set cs0 0
+tx 61
+set cs0 1
+set cs0 0
+set dc 1
+tx 025801c0
+set cs0 1
+set cs0 0
+set dc 0
+tx 00
+set cs0 1
+set cs0 0
+set dc 1
+tx ef08
+set cs0 1
+set cs0 0
+set dc 0
+tx 01
+set cs0 1
+set cs0 0
+set dc 1
+tx 37002323
+set cs0 1
+set cs0 0
+set dc 0
+tx 30
+set cs0 1
+set cs0 0
+set dc 1
+tx 3c
+set cs0 1
+set cs0 0
+set dc 0
+tx 41
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx 50
+set cs0 1
+set cs0 0
+set dc 1
+tx 57
+set cs0 1
+set cs0 0
+set dc 0
+tx 60
+set cs0 1
+set cs0 0
+set dc 1
+tx 22
+set cs0 1
+set cs0 0
+set dc 0
+tx 65
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx e3
+set cs0 1
+set cs0 0
+set dc 1
+tx aa
+set cs0 1
+set cs0 0
+set dc 0
+tx 03
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx 10
+set cs0 1
+set cs0 0
+set dc 1
+tx 134400 sha256:fbf9ccc2edae6cd3564818c422d1025a67a724bbd7cf8b1edba6541171c7b45f
+set cs0 1
+set cs0 0
+set dc 0
+tx 04
+set cs0 1
+sleep 200000000
+set cs0 0
+tx 12
+set cs0 1
+sleep 32000000000
+set cs0 0
+tx 02
+set cs0 1
+sleep 200000000

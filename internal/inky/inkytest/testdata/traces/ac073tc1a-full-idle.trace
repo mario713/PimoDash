@@ -1,0 +1,189 @@
+set reset 0
+sleep 100000000
+set reset 1
+sleep 100000000
+set reset 0
+sleep 100000000
+set reset 1
+sleep 1000000000
+set cs0 0
+tx aa
+set cs0 1
+set cs0 0
+set dc 1
+tx 495520080918
+set cs0 1
+set cs0 0
+set dc 0
+tx 01
+set cs0 1
+set cs0 0
+set dc 1
+tx 3f00322a0e2a
+set cs0 1
+set cs0 0
+set dc 0
+tx 00
+set cs0 1
+set cs0 0
+set dc 1
+tx 5f69
+set cs0 1
+set cs0 0
+set dc 0
+tx 03
+set cs0 1
+set cs0 0
+set dc 1
+tx 00540044
+set cs0 1
+set cs0 0
+set dc 0
+tx 05
+set cs0 1
+set cs0 0
+set dc 1
+tx 401f1f2c
+set cs0 1
+set cs0 0
+set dc 0
+tx 06
+set cs0 1
+set cs0 0
+set dc 1
+tx 6f1f1625
+set cs0 1
+set cs0 0
+set dc 0
+tx 08
+set cs0 1
+set cs0 0
+set dc 1
+tx 6f1f1f22
+set cs0 1
+set cs0 0
+set dc 0
+tx 13
+set cs0 1
+set cs0 0
+set dc 1
+tx 0004
+set cs0 1
+set cs0 0
+set dc 0
+tx 30
+set cs0 1
+set cs0 0
+set dc 1
+tx 02
+set cs0 1
+set cs0 0
+set dc 0
+tx 41
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx 50
+set cs0 1
+set cs0 0
+set dc 1
+tx 37
+set cs0 1
+set cs0 0
+set dc 0
+tx 60
+set cs0 1
+set cs0 0
+set dc 1
+tx 0200
+set cs0 1
+set cs0 0
+set dc 0
+tx 61
+set cs0 1
+set cs0 0
+set dc 1
+tx 032001e0
+set cs0 1
+set cs0 0
+set dc 0
+tx 82
+set cs0 1
+set cs0 0
+set dc 1
+tx 1e
+set cs0 1
+set cs0 0
+set dc 0
+tx 84
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx 86
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx e3
+set cs0 1
+set cs0 0
+set dc 1
+tx 2f
+set cs0 1
+set cs0 0
+set dc 0
+tx e0
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx e6
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+set cs0 0
+set dc 0
+tx 10
+set cs0 1
+set cs0 0
+set dc 1
+tx 192000 sha256:0923be7a4553d3ddf6969c32260f81b0ce0bd829bae07a9fddecbca207c90799
+set cs0 1
+set cs0 0
+set dc 0
+tx 04
+set cs0 1
+sleep 400000000
+set cs0 0
+tx 12
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+sleep 45000000000
+set cs0 0
+set dc 0
+tx 02
+set cs0 1
+set cs0 0
+set dc 1
+tx 00
+set cs0 1
+sleep 400000000
