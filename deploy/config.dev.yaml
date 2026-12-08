@@ -1,0 +1,16 @@
+server:
+  listen: 127.0.0.1:50051
+  auth:
+    mode: none
+
+display:
+  driver: mock
+  model: impression-7.3-spectra6
+  min_refresh_interval: 0s
+  mock_dir: .pimodash/frames
+
+assets:
+  dir: .pimodash/assets
+
+log:
+  level: debug

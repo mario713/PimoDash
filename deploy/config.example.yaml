@@ -1,0 +1,36 @@
+server:
+  listen: ":50051"
+  max_message_bytes: 16777216
+  reflection: true
+  auth:
+    mode: token
+    token_file: /etc/pimodash/token
+  tls:
+    cert_file: ""
+    key_file: ""
+    client_ca_file: ""
+
+display:
+  driver: auto
+  model: ""
+  rotation: 0
+  flip_horizontal: false
+  flip_vertical: false
+  border: white
+  dither: floyd-steinberg
+  saturation: 0.5
+  min_refresh_interval: 5s
+  max_image_pixels: 16000000
+  mock_dir: /var/lib/pimodash/mock
+
+assets:
+  dir: /var/lib/pimodash/assets
+  max_asset_bytes: 33554432
+  max_total_bytes: 536870912
+
+peripherals:
+  button_debounce: 30ms
+
+log:
+  level: info
+  format: text
