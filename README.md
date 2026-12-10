@@ -1,125 +1,183 @@
 # PimoDash
 
-`pimodashd` is a single Go daemon that turns a Raspberry Pi with a Pimoroni Inky
-Impression e-ink display into a network display. Clients talk to it over gRPC:
-they draw shapes, text and images on a server-side canvas, and the daemon
-dithers the result to the panel's inks and refreshes the glass. The same API
-reports what hardware is attached, drives the board LED and streams button
-presses.
+gRPC display server for Pimoroni Inky Impression e-ink panels on Raspberry Pi.
 
-## Status
+`pimodashd` exposes an Inky Impression as a network display. Clients compose
+frames on a server-side canvas from shapes, text and images; the daemon
+quantises and dithers the result to the panel's ink palette and drives the
+refresh. The same API covers device discovery, the status LED and button events.
 
-Everything was built and tested on a development machine against a mock panel
-and against reference traces of Pimoroni's Python drivers. Nothing has run on a
-real board yet. `docs/hardware.md` has the first-run checklist and a table of
-what still needs checking on real hardware.
+## Features
 
-## Supported boards
+- Native Go drivers for UC8159, AC073TC1A and Spectra 6 (E640, E673, EL133UF1) controllers
+- Board auto-detection from the HAT EEPROM
+- Canvas drawing API: shapes, text, images, rotation, partial refresh on Spectra 6 panels
+- Image pipeline: PNG, JPEG, GIF, WebP and sanitised SVG, EXIF orientation, Floyd-Steinberg, Atkinson and Bayer dithering
+- Asset store for reusable images and fonts
+- Server-streamed refresh and button events, LED control
+- Bearer token auth, optional TLS 1.3 and mTLS, gRPC health and reflection
+- systemd integration (`Type=notify`, watchdog) and Debian packages for arm64 and armhf
+- Mock panel for development without hardware
 
-| Model key | Board | Resolution | Inks |
-| --- | --- | --- | --- |
-| `impression-7.3-spectra6` | Inky Impression 7.3" (Spectra 6) | 800 x 480 | 6 |
-| `impression-4.0-spectra6` | Inky Impression 4.0" (Spectra 6) | 600 x 400 | 6 |
-| `impression-13.3-spectra6` | Inky Impression 13.3" (Spectra 6) | 1600 x 1200 | 6 |
-| `impression-7.3` | Inky Impression 7.3" (7 colour) | 800 x 480 | 7 |
-| `impression-5.7` | Inky Impression 5.7" (7 colour) | 600 x 448 | 7 |
-| `impression-4.0` | Inky Impression 4.0" (7 colour) | 640 x 400 | 7 |
+## Requirements
 
-The board is detected from its EEPROM. Any Raspberry Pi with the 40-pin header
-and a 64-bit or 32-bit Raspberry Pi OS works. The 32-bit package is built for
-ARMv6, so it also runs on the Pi Zero, Zero W and Pi 1.
+**Target:** Raspberry Pi with a 40-pin header, Raspberry Pi OS (64-bit or 32-bit).
+The armhf build targets ARMv6 and runs on every model including Pi Zero and Pi 1.
+Verified on Pi 4, Raspberry Pi OS 64-bit (Debian 13 trixie).
 
-## Try it without hardware
+**Build host:** Go 1.27+, GoReleaser 2.8+ for packages, buf for code generation.
 
-Requirements: Go 1.27 or newer.
+### Supported displays
 
-```bash
-make run-mock
-```
+| Model key | Display | Controller | Resolution | Inks | Partial refresh |
+| --- | --- | --- | --- | --- | --- |
+| `impression-7.3-spectra6` | Inky Impression 7.3" Spectra 6 | E673 | 800×480 | 6 | yes |
+| `impression-4.0-spectra6` | Inky Impression 4.0" Spectra 6 | E640 | 600×400 | 6 | yes |
+| `impression-13.3-spectra6` | Inky Impression 13.3" Spectra 6 | EL133UF1 | 1600×1200 | 6 | yes |
+| `impression-7.3` | Inky Impression 7.3" 7-colour | AC073TC1A | 800×480 | 7 | no |
+| `impression-5.7` | Inky Impression 5.7" 7-colour | UC8159 | 600×448 | 7 | no |
+| `impression-4.0` | Inky Impression 4.0" 7-colour | UC8159 | 640×400 | 7 | no |
 
-This serves the API on `127.0.0.1:50051` without authentication and simulates a
-7.3" Spectra 6 panel. Every refresh is written to `.pimodash/frames/latest.png`.
-With [grpcurl](https://github.com/fullstorydev/grpcurl):
+## Installation
 
-```bash
-grpcurl -plaintext 127.0.0.1:50051 pimodash.v1.DeviceService/GetDeviceInfo
-```
+### Debian package
 
 ```bash
-grpcurl -plaintext -d '{"ops":[{"text":{"text":"Hello","position":{"x":40,"y":40},"size":64,"paint":{"ink":"INK_RED"}}}]}' 127.0.0.1:50051 pimodash.v1.DisplayService/Draw
+make snapshot
+scp dist/pimodashd_*_arm64.deb <user>@<pi>:
+ssh <user>@<pi> 'sudo apt install ./pimodashd_*_arm64.deb && sudo reboot'
 ```
+
+Use the `_armhf.deb` on 32-bit systems (`dpkg --print-architecture`).
+
+The package installs the binary, the systemd unit and `/etc/pimodash/config.yaml`,
+creates the `pimodash` system user and a random bearer token in
+`/etc/pimodash/token`, enables SPI and I2C, adds `dtoverlay=spi0-0cs` to
+`/boot/firmware/config.txt` and enables the service.
+
+Verify the installation:
 
 ```bash
-grpcurl -plaintext -d '{"wait":true}' 127.0.0.1:50051 pimodash.v1.DisplayService/Refresh
+pimodashd detect
+systemctl status pimodashd
 ```
 
-## Install on a Raspberry Pi
+`detect` must report the attached board. If it reports `no Inky board identified`,
+the EEPROM is not readable over I2C; the HAT is usually not fully seated.
+See [docs/hardware.md](docs/hardware.md) for manual Pi setup, the test pattern
+and the hardware checklist.
 
-Install the Debian package from a release and reboot once:
+### From source
 
 ```bash
-sudo apt install ./pimodashd_<version>_arm64.deb
+make cross
 ```
 
-On a 32-bit Raspberry Pi OS the file ends in `_armhf.deb`. The package creates
-the `pimodash` service user, a random API token in `/etc/pimodash/token`,
-enables SPI and I2C and starts the service at boot.
-`docs/hardware.md` describes every step and how to verify the board.
+Produces `bin/pimodashd-linux-arm64` and `bin/pimodashd-linux-armhf`. A manual
+install needs the steps from [docs/hardware.md](docs/hardware.md#preparing-the-raspberry-pi)
+and the unit file in `deploy/pimodashd.service`.
 
-## Documentation
+## Configuration
 
-- `docs/api.md`: the gRPC API, authentication, behaviour and error codes.
-- `docs/configuration.md`: every configuration key, environment variable and flag.
-- `docs/hardware.md`: boards, wiring, Pi preparation, first run on real hardware.
-- `proto/pimodash/v1`: the contract. Generated Go code is in `gen/go`.
+Configuration is read from a YAML file (`--config`), `PIMODASH_*` environment
+variables and command-line flags. Defaults are in
+[deploy/config.example.yaml](deploy/config.example.yaml).
 
-## Commands
+```yaml
+server:
+  listen: ":50051"
+  auth:
+    mode: token
+    token_file: /etc/pimodash/token
+display:
+  driver: auto
+  rotation: 0
+  saturation: 0.5
+```
 
-| Command | Purpose |
+Full reference: [docs/configuration.md](docs/configuration.md).
+
+## Usage
+
+The API is defined in [proto/pimodash/v1](proto/pimodash/v1) (`pimodash.v1`).
+Server reflection is enabled by default, so [grpcurl](https://github.com/fullstorydev/grpcurl)
+works without the proto files:
+
+```bash
+TOKEN=$(ssh <user>@<pi> sudo cat /etc/pimodash/token)
+AUTH="authorization: Bearer $TOKEN"
+
+grpcurl -plaintext -H "$AUTH" <pi>:50051 pimodash.v1.DeviceService/GetDeviceInfo
+
+grpcurl -plaintext -H "$AUTH" \
+  -d '{"ops":[{"text":{"text":"Hello","position":{"x":40,"y":40},"size":64,"paint":{"ink":"INK_RED"}}}]}' \
+  <pi>:50051 pimodash.v1.DisplayService/Draw
+
+grpcurl -plaintext -H "$AUTH" -d '{"wait":true}' <pi>:50051 pimodash.v1.DisplayService/Refresh
+```
+
+| Service | Purpose |
 | --- | --- |
-| `pimodashd serve` | Run the gRPC service. |
-| `pimodashd detect` | Print the Raspberry Pi and the Inky board that were found. |
-| `pimodashd test-pattern` | Show one band per ink on the panel. Stop the service first. A refresh that has started always runs to its end, also after Ctrl-C. |
-| `pimodashd version` | Print version, commit, Go version and API version. |
+| `DeviceService` | Host and board information |
+| `DisplayService` | Canvas operations, refresh, refresh events |
+| `AssetService` | Upload and manage images and fonts |
+| `PeripheralService` | LED control, button events |
+
+Client stubs for other languages can be generated from the proto files with
+`buf generate` or `protoc`. See [docs/api.md](docs/api.md) for semantics and
+error codes.
+
+### CLI
+
+| Command | Description |
+| --- | --- |
+| `pimodashd serve` | Run the gRPC server |
+| `pimodashd detect` | Print the detected Raspberry Pi and Inky board |
+| `pimodashd test-pattern` | Draw one band per ink (stop the service first) |
+| `pimodashd version` | Print version, commit and API version |
 
 ## Development
 
-Requirements: Go 1.27 or newer; [buf](https://buf.build/docs/cli/installation/)
-for `make generate` and `make check`; Python 3 with numpy for the reference
-traces (`make check`, `make traces-check`); goreleaser 2.8 or newer for
-`make snapshot`.
+```bash
+make run-mock   # serve on 127.0.0.1:50051, no auth, frames in .pimodash/frames/latest.png
+make test       # unit tests with -race
+make check      # vet, test, buf lint, gofmt, reference trace check
+```
 
-| Target | Purpose |
+| Target | Description |
 | --- | --- |
-| `make build` | Build `bin/pimodashd` for this machine. |
-| `make test` | Run all tests with the race detector. |
-| `make check` | Vet, test, lint the proto files, check formatting and the reference traces. |
-| `make cross` | Cross-compile for linux/arm64 and 32-bit linux/arm (ARMv6, the `armhf` package). |
-| `make generate` | Regenerate `gen/go` from the proto files with buf. |
-| `make traces-check` | Recompute the driver reference traces and compare them with the committed ones. |
-| `make licenses` | Collect the licence texts of every linked Go module into `licenses/`, for the packages. |
-| `make snapshot` | Build Debian packages locally with goreleaser. |
+| `build` | Build `bin/pimodashd` for the host |
+| `cross` | Cross-compile for linux/arm64 and linux/arm (ARMv6) |
+| `generate` | Regenerate `gen/go` from the proto files |
+| `traces-check` | Recompute driver reference traces and compare (Python 3, numpy) |
+| `licenses` | Collect dependency licence texts into `licenses/` |
+| `snapshot` | Build Debian packages and tarballs into `dist/` |
 
-Layout:
+Driver output is tested byte-for-byte against reference bus traces generated by
+`tools/reftrace` from a model of Pimoroni's Python drivers.
 
-| Path | Contents |
-| --- | --- |
-| `cmd/pimodashd` | Command-line entry point. |
-| `internal/app` | Wiring and lifecycle of the daemon. |
-| `internal/config` | Configuration loading and validation. |
-| `internal/server` | gRPC services, authentication, validation, error mapping. |
-| `internal/display` | Canvas, refresh queue and refresh events. |
-| `internal/render` | Drawing operations and fonts. |
-| `internal/imaging` | Image decoding, scaling, dithering, orientation. |
-| `internal/assets` | Stored images and fonts. |
-| `internal/peripherals` | LED and buttons. |
-| `internal/inky` | Board models, EEPROM, panel drivers, mock panel, hardware access. |
-| `internal/host` | Raspberry Pi identification. |
-| `deploy` | systemd unit, configurations, package scripts, goreleaser file. |
-| `tools/reftrace` | Generator for the driver reference traces. |
+## Project layout
 
-## Credits
+```
+cmd/pimodashd        entry point and CLI
+internal/app         daemon wiring and lifecycle
+internal/server      gRPC services, auth, validation, error mapping
+internal/display     canvas, refresh queue, events
+internal/render      drawing operations and fonts
+internal/imaging     decoding, scaling, dithering, SVG sanitising
+internal/inky        board models, EEPROM, panel drivers, mock panel
+internal/peripherals LED and buttons
+internal/assets      asset store
+internal/config      configuration loading and validation
+internal/host        Raspberry Pi identification
+proto/               API definition
+gen/go/              generated Go code
+deploy/              systemd unit, package scripts, GoReleaser config
+docs/                API, configuration and hardware documentation
+```
 
-The panel drivers are Go ports of the drivers in Pimoroni's
-[inky](https://github.com/pimoroni/inky) Python library, which is MIT licensed.
-See `THIRD_PARTY_NOTICES.md`.
+## License
+
+No licence has been chosen yet. Third-party licences are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The panel drivers are ports of
+Pimoroni's [inky](https://github.com/pimoroni/inky) library (MIT).
