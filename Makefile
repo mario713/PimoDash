@@ -43,7 +43,9 @@ traces-check:
 
 licenses:
 	GOBIN=$(CURDIR)/bin $(GO) install $(GO_LICENSES)
-	GOOS=linux GOARCH=arm64 bin/go-licenses save ./cmd/pimodashd --save_path=licenses --force --ignore github.com/mario713/pimodash
+	GOOS=linux GOARCH=arm64 bin/go-licenses save ./cmd/pimodashd --save_path=licenses --force --ignore github.com/mario713/pimodash --ignore github.com/golang/freetype
+	mkdir -p licenses/github.com/golang/freetype
+	cp "$$($(GO) list -m -f '{{.Dir}}' github.com/golang/freetype)/licenses/ftl.txt" licenses/github.com/golang/freetype/LICENSE
 
 snapshot:
 	goreleaser release --snapshot --clean --config deploy/.goreleaser.yaml
