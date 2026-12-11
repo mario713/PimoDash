@@ -4,67 +4,78 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	"math"
-
-	"github.com/makeworld-the-better-one/dither/v2"
 
 	"github.com/mario713/pimodash/internal/errs"
 	"github.com/mario713/pimodash/internal/inky"
 )
 
-const (
-	bayerSize     = 8
-	bayerStrength = 0.5
+type diffusion struct {
+	dx, dy int
+	weight float32
+}
+
+var (
+	floydSteinberg = []diffusion{{1, 0, 7.0 / 16}, {-1, 1, 3.0 / 16}, {0, 1, 5.0 / 16}, {1, 1, 1.0 / 16}}
+	atkinson       = []diffusion{{1, 0, 1.0 / 8}, {2, 0, 1.0 / 8}, {-1, 1, 1.0 / 8}, {0, 1, 1.0 / 8}, {1, 1, 1.0 / 8}, {0, 2, 1.0 / 8}}
 )
 
-func newDitherer(palette []color.RGBA, method Dither) (*dither.Ditherer, error) {
-	colors := make([]color.Color, len(palette))
-	for i, c := range palette {
-		colors[i] = c
-	}
-	ditherer := dither.NewDitherer(colors)
-	switch method {
-	case DitherFloydSteinberg:
-		ditherer.Matrix = dither.FloydSteinberg
-	case DitherAtkinson:
-		ditherer.Matrix = dither.Atkinson
-	case DitherBayer:
-		ditherer.Mapper = dither.Bayer(bayerSize, bayerSize, bayerStrength)
-	case DitherNone:
-		ditherer.Mapper = func(_, _ int, r, g, b uint16) (uint16, uint16, uint16) {
-			return r, g, b
+const (
+	bayerSize   = 8
+	bayerSpread = 128
+	carriedRows = 3
+)
+
+var bayerThresholds = bayerMatrix(bayerSize)
+
+func bayerMatrix(size int) [][]float32 {
+	ranks := [][]int{{0}}
+	for n := 1; n < size; n *= 2 {
+		next := make([][]int, 2*n)
+		for y := range next {
+			next[y] = make([]int, 2*n)
+			for x := range next[y] {
+				next[y][x] = 4*ranks[y%n][x%n] + [2][2]int{{0, 2}, {3, 1}}[y/n][x/n]
+			}
 		}
-	default:
-		return nil, fmt.Errorf("%w: unknown dither method %d", errs.ErrInvalidArgument, method)
+		ranks = next
 	}
-	return ditherer, nil
+	thresholds := make([][]float32, size)
+	for y := range thresholds {
+		thresholds[y] = make([]float32, size)
+		for x := range thresholds[y] {
+			thresholds[y][x] = (float32(ranks[y][x])+0.5)/float32(size*size) - 0.5
+		}
+	}
+	return thresholds
 }
 
-func stretchLevel(value, black, white uint8) uint8 {
-	level := (float64(value) - float64(black)) / (float64(white) - float64(black))
-	return uint8(math.Round(255 * min(max(level, 0), 1)))
+func clampLevel(v float32) float32 {
+	return min(max(v, 0), 255)
 }
 
-func matchingPalette(spec inky.Spec, saturation float64) ([]color.RGBA, error) {
-	blackIndex, hasBlack := spec.InkIndex(inky.InkBlack)
-	whiteIndex, hasWhite := spec.InkIndex(inky.InkWhite)
-	if !hasBlack || !hasWhite {
-		return nil, fmt.Errorf("imaging: panel %s has no black and white ink to anchor its tonal range", spec.Model)
+func nearestInk(palette [][3]float32, value [3]float32) uint8 {
+	best, bestDistance := 0, float32(-1)
+	for i, ink := range palette {
+		var distance float32
+		for c := range 3 {
+			d := value[c] - ink[c]
+			distance += d * d
+		}
+		if bestDistance < 0 || distance < bestDistance {
+			best, bestDistance = i, distance
+		}
 	}
+	return uint8(best)
+}
+
+func matchingPalette(spec inky.Spec, saturation float64) [][3]float32 {
 	blended := spec.BlendedPalette(saturation)
-	black := color.RGBAModel.Convert(blended[blackIndex]).(color.RGBA)
-	white := color.RGBAModel.Convert(blended[whiteIndex]).(color.RGBA)
-	palette := make([]color.RGBA, len(blended))
+	palette := make([][3]float32, len(blended))
 	for i, c := range blended {
 		ink := color.RGBAModel.Convert(c).(color.RGBA)
-		palette[i] = color.RGBA{
-			R: stretchLevel(ink.R, black.R, white.R),
-			G: stretchLevel(ink.G, black.G, white.G),
-			B: stretchLevel(ink.B, black.B, white.B),
-			A: 0xFF,
-		}
+		palette[i] = [3]float32{float32(ink.R), float32(ink.G), float32(ink.B)}
 	}
-	return palette, nil
+	return palette
 }
 
 func indexByColor(colors []color.RGBA) map[color.RGBA]uint8 {
@@ -81,49 +92,66 @@ func Quantize(src *image.RGBA, spec inky.Spec, opts QuantizeOptions) (*image.Pal
 	if !(opts.Saturation >= 0 && opts.Saturation <= 1) {
 		return nil, fmt.Errorf("%w: saturation %v is outside 0 to 1", errs.ErrInvalidArgument, opts.Saturation)
 	}
-	palette, err := matchingPalette(spec, opts.Saturation)
-	if err != nil {
-		return nil, err
+	var kernel []diffusion
+	switch opts.Dither {
+	case DitherFloydSteinberg:
+		kernel = floydSteinberg
+	case DitherAtkinson:
+		kernel = atkinson
+	case DitherBayer, DitherNone:
+	default:
+		return nil, fmt.Errorf("%w: unknown dither method %d", errs.ErrInvalidArgument, opts.Dither)
 	}
-	ditherer, err := newDitherer(palette, opts.Dither)
-	if err != nil {
-		return nil, err
+	if len(spec.Palette) == 0 {
+		return nil, fmt.Errorf("imaging: panel %s has no inks", spec.Model)
 	}
+	palette := matchingPalette(spec, opts.Saturation)
 	nominal := make([]color.RGBA, len(spec.Palette))
 	for i, c := range spec.Palette {
 		nominal[i] = c.Nominal
 	}
 	inkOf := indexByColor(nominal)
-	matchOf := indexByColor(palette)
 
 	size := src.Rect.Size()
-	work := image.NewRGBA(image.Rectangle{Max: size})
-	for y := range size.Y {
-		from := src.Pix[y*src.Stride : y*src.Stride+size.X*4]
-		to := work.Pix[y*work.Stride : y*work.Stride+size.X*4]
-		for at := 0; at < len(from); at += 4 {
-			pixel := color.RGBA{R: from[at], G: from[at+1], B: from[at+2], A: from[at+3]}
-			if ink, exact := inkOf[pixel]; exact {
-				pixel = palette[ink]
-			}
-			to[at], to[at+1], to[at+2], to[at+3] = pixel.R, pixel.G, pixel.B, 0xFF
-		}
-	}
-	ditherer.Dither(work)
-
 	frame := image.NewPaletted(image.Rectangle{Max: size}, spec.NominalPalette())
+	var carried [carriedRows][]float32
+	for i := range carried {
+		carried[i] = make([]float32, size.X*3)
+	}
 	for y := range size.Y {
-		from := src.Pix[y*src.Stride : y*src.Stride+size.X*4]
-		matched := work.Pix[y*work.Stride : y*work.Stride+size.X*4]
-		to := frame.Pix[y*frame.Stride : y*frame.Stride+size.X]
-		for x := range to {
-			at := x * 4
-			if ink, exact := inkOf[color.RGBA{R: from[at], G: from[at+1], B: from[at+2], A: from[at+3]}]; exact {
-				to[x] = ink
+		row := carried[y%carriedRows]
+		for x := range size.X {
+			at := y*src.Stride + x*4
+			pixel := color.RGBA{R: src.Pix[at], G: src.Pix[at+1], B: src.Pix[at+2], A: src.Pix[at+3]}
+			if ink, exact := inkOf[pixel]; exact {
+				frame.Pix[y*frame.Stride+x] = ink
 				continue
 			}
-			to[x] = matchOf[color.RGBA{R: matched[at], G: matched[at+1], B: matched[at+2], A: 0xFF}]
+			var value, probe [3]float32
+			for c := range 3 {
+				value[c] = clampLevel(float32(src.Pix[at+c]) + row[x*3+c])
+				probe[c] = value[c]
+			}
+			if opts.Dither == DitherBayer {
+				offset := bayerThresholds[y%bayerSize][x%bayerSize] * bayerSpread
+				for c := range 3 {
+					probe[c] = clampLevel(value[c] + offset)
+				}
+			}
+			ink := nearestInk(palette, probe)
+			frame.Pix[y*frame.Stride+x] = ink
+			for _, d := range kernel {
+				nx, ny := x+d.dx, y+d.dy
+				if nx < 0 || nx >= size.X || ny >= size.Y {
+					continue
+				}
+				target := carried[ny%carriedRows]
+				for c := range 3 {
+					target[nx*3+c] += (value[c] - palette[ink][c]) * d.weight
+				}
+			}
 		}
+		clear(row)
 	}
 	return frame, nil
 }

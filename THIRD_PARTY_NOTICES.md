@@ -39,15 +39,12 @@ licence text and notice file of every linked module, and the source code where
 a licence asks for it, into `licenses/`. Release archives carry that directory,
 and the Debian package installs it in `/usr/share/doc/pimodashd/licenses`.
 
-Three of the modules need a statement of their own:
+Two of the modules need a statement of their own:
 
 - **FreeType.** `github.com/golang/freetype`, which the drawing library uses to
   rasterise shapes, is used under the FreeType Project License. Portions of this
   software are copyright (c) 2010 The FreeType Project (www.freetype.org). All
   rights reserved.
-- **dither.** `github.com/makeworld-the-better-one/dither/v2` is distributed
-  under the Mozilla Public License 2.0. Its source code is available at
-  <https://github.com/makeworld-the-better-one/dither>.
 - **Go fonts.** The built-in fonts are the Go fonts from
   `golang.org/x/image/font/gofont`, copyright (c) 2016 Bigelow & Holmes Inc.,
   distributed under the same BSD-style licence as the Go project. The full text

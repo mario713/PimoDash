@@ -1,11 +1,14 @@
 package imaging
 
 import (
+	"encoding/json"
 	"fmt"
 	"image"
 	"image/color"
 	"math"
 	"math/rand/v2"
+	"os"
+	"strconv"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -65,6 +68,16 @@ func indexCounts(frame *image.Paletted) map[uint8]int {
 		counts[index]++
 	}
 	return counts
+}
+
+func mostUsedInk(counts map[uint8]int) uint8 {
+	var best uint8
+	for index, count := range counts {
+		if count > counts[best] {
+			best = index
+		}
+	}
+	return best
 }
 
 func TestQuantizeFrameShape(t *testing.T) {
@@ -202,8 +215,8 @@ func TestQuantizeErrorDiffusionPreservesAverageLightness(t *testing.T) {
 		require.NoError(t, err)
 		darkFrame, err := Quantize(solidImage(64, 64, dark), spec, opts)
 		require.NoError(t, err)
-		require.Greater(t, indexCounts(lightFrame)[whiteIndex], 64*64*6/10, "saturation %v", saturation)
-		require.Greater(t, indexCounts(darkFrame)[blackIndex], 64*64*6/10, "saturation %v", saturation)
+		require.Equal(t, whiteIndex, mostUsedInk(indexCounts(lightFrame)), "saturation %v", saturation)
+		require.Equal(t, blackIndex, mostUsedInk(indexCounts(darkFrame)), "saturation %v", saturation)
 	}
 }
 
@@ -251,10 +264,10 @@ func TestQuantizeMatchesNearestInkWithoutDithering(t *testing.T) {
 
 func TestQuantizeSaturationChangesColourMatching(t *testing.T) {
 	spec := specFor(t, inky.ModelImpression73Spectra)
-	dullGreen := color.RGBA{R: 92, G: 141, B: 108, A: 0xFF}
+	dullBlue := color.RGBA{R: 61, G: 59, B: 94, A: 0xFF}
 	matched := map[float64]uint8{}
 	for _, saturation := range []float64{0, 1} {
-		frame, err := Quantize(solidImage(8, 8, dullGreen), spec, QuantizeOptions{Dither: DitherNone, Saturation: saturation})
+		frame, err := Quantize(solidImage(8, 8, dullBlue), spec, QuantizeOptions{Dither: DitherNone, Saturation: saturation})
 		require.NoError(t, err)
 		counts := indexCounts(frame)
 		require.Len(t, counts, 1)
@@ -262,7 +275,7 @@ func TestQuantizeSaturationChangesColourMatching(t *testing.T) {
 			matched[saturation] = index
 		}
 	}
-	require.Equal(t, inkIndex(t, spec, inky.InkGreen), matched[1])
+	require.Equal(t, inkIndex(t, spec, inky.InkBlue), matched[1])
 	require.NotEqual(t, matched[0], matched[1])
 }
 
@@ -342,6 +355,48 @@ func BenchmarkQuantizeFloydSteinberg800x480(b *testing.B) {
 	for b.Loop() {
 		if _, err := Quantize(src, spec, opts); err != nil {
 			b.Fatal(err)
+		}
+	}
+}
+
+type pimoroniReference struct {
+	PatchSize int                                                 `json:"patch_size"`
+	Patches   map[string][3]uint8                                 `json:"patches"`
+	Mixes     map[string]map[string]map[string]map[string]float64 `json:"mixes"`
+}
+
+func loadPimoroniReference(t testing.TB) pimoroniReference {
+	t.Helper()
+	data, err := os.ReadFile("testdata/pimoroni_mix.json")
+	require.NoError(t, err)
+	var reference pimoroniReference
+	require.NoError(t, json.Unmarshal(data, &reference))
+	return reference
+}
+
+func TestQuantizeMatchesPimoroniInkMix(t *testing.T) {
+	const tolerance = 0.08
+	reference := loadPimoroniReference(t)
+	require.Len(t, reference.Mixes, len(inky.Models()))
+	for _, spec := range inky.Models() {
+		bySaturation, ok := reference.Mixes[spec.Model]
+		require.True(t, ok, spec.Model)
+		for key, patches := range bySaturation {
+			saturation, err := strconv.ParseFloat(key, 64)
+			require.NoError(t, err)
+			for name, want := range patches {
+				t.Run(fmt.Sprintf("%s/%s/%s", spec.Model, key, name), func(t *testing.T) {
+					rgb := reference.Patches[name]
+					fill := color.RGBA{R: rgb[0], G: rgb[1], B: rgb[2], A: 0xFF}
+					frame, err := Quantize(solidImage(reference.PatchSize, reference.PatchSize, fill), spec, QuantizeOptions{Dither: DitherFloydSteinberg, Saturation: saturation})
+					require.NoError(t, err)
+					counts := indexCounts(frame)
+					for i, ink := range spec.Palette {
+						got := float64(counts[uint8(i)]) / float64(len(frame.Pix))
+						require.InDelta(t, want[ink.Ink.String()], got, tolerance, "ink %s", ink.Ink)
+					}
+				})
+			}
 		}
 	}
 }

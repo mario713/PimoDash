@@ -6,7 +6,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"slices"
 	"sync"
 	"testing"
 	"time"
@@ -269,31 +268,6 @@ func TestFailedRefreshIsReportedAndTheQueueGoesOn(t *testing.T) {
 	require.Empty(t, completed.Error)
 	require.Equal(t, call{result: RefreshResult{RefreshID: 3, State: StateCompleted}}, h.returned(third))
 	require.Equal(t, uint64(3), h.manager.State().LastRefreshID)
-}
-
-func TestRefreshThatCannotBeTurnedIntoInksFailsBeforeTheDriver(t *testing.T) {
-	spec := compactSpectra(t)
-	spec.Palette = slices.DeleteFunc(slices.Clone(spec.Palette), func(c inky.InkColor) bool { return c.Ink == inky.InkBlack })
-	h := newHarness(t, spec, false)
-	h.run()
-
-	result, err := h.manager.Refresh(context.Background(), RefreshRequest{Speed: inky.SpeedNormal, Wait: true})
-	require.ErrorIs(t, err, errs.ErrUnavailable)
-	require.Zero(t, result)
-	h.expect(StateQueued, 1)
-	h.expect(StateStarted, 1)
-	failed := h.expect(StateFailed, 1)
-	require.NotEmpty(t, failed.Error)
-	require.Zero(t, failed.Duration)
-	require.Empty(t, h.driver.shown())
-	state := h.manager.State()
-	require.False(t, state.Refreshing)
-	require.Zero(t, state.LastRefreshID)
-	require.True(t, state.LastRefreshTime.IsZero())
-
-	preview, err := h.manager.Preview(RenderOptions{})
-	require.Error(t, err)
-	require.Zero(t, preview)
 }
 
 func TestWaitingStopsWithTheCallersContextAndTheRefreshGoesOn(t *testing.T) {

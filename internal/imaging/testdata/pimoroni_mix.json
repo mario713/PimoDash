@@ -1,0 +1,1660 @@
+{
+ "mixes": {
+  "impression-13.3-spectra6": {
+   "0.0": {
+    "brick": {
+     "black": 0.2019,
+     "blue": 0.1122,
+     "green": 0.0552,
+     "red": 0.4153,
+     "white": 0.0794,
+     "yellow": 0.136
+    },
+    "brown": {
+     "black": 0.2624,
+     "blue": 0.1594,
+     "green": 0.1461,
+     "red": 0.2671,
+     "white": 0.0318,
+     "yellow": 0.1332
+    },
+    "grass": {
+     "black": 0.1965,
+     "blue": 0.1437,
+     "green": 0.3462,
+     "red": 0.07,
+     "white": 0.0871,
+     "yellow": 0.1565
+    },
+    "grey-25": {
+     "black": 0.7551,
+     "red": 0.0001,
+     "white": 0.2448
+    },
+    "grey-50": {
+     "black": 0.4921,
+     "blue": 0.0058,
+     "green": 0.0013,
+     "red": 0.0012,
+     "white": 0.4951,
+     "yellow": 0.0046
+    },
+    "grey-75": {
+     "black": 0.2159,
+     "blue": 0.029,
+     "green": 0.0003,
+     "red": 0.0002,
+     "white": 0.7261,
+     "yellow": 0.0284
+    },
+    "lemon": {
+     "black": 0.0047,
+     "blue": 0.0063,
+     "green": 0.0437,
+     "red": 0.0821,
+     "white": 0.3847,
+     "yellow": 0.4785
+    },
+    "navy": {
+     "black": 0.4284,
+     "blue": 0.3403,
+     "green": 0.1187,
+     "red": 0.0788,
+     "white": 0.0109,
+     "yellow": 0.023
+    },
+    "pink": {
+     "blue": 0.1031,
+     "red": 0.2569,
+     "white": 0.64
+    },
+    "purple": {
+     "black": 0.08,
+     "blue": 0.4109,
+     "green": 0.0007,
+     "red": 0.1959,
+     "white": 0.2555,
+     "yellow": 0.0571
+    },
+    "skin": {
+     "black": 0.0316,
+     "blue": 0.053,
+     "green": 0.0339,
+     "red": 0.2374,
+     "white": 0.495,
+     "yellow": 0.1492
+    },
+    "sky": {
+     "blue": 0.3784,
+     "green": 0.1252,
+     "white": 0.4964
+    },
+    "sunset": {
+     "black": 0.0225,
+     "blue": 0.02,
+     "green": 0.0126,
+     "red": 0.4862,
+     "white": 0.2113,
+     "yellow": 0.2475
+    },
+    "teal": {
+     "blue": 0.4176,
+     "green": 0.4174,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.0027,
+     "blue": 0.069,
+     "green": 0.1837,
+     "red": 0.6978,
+     "white": 0.0175,
+     "yellow": 0.0293
+    },
+    "brown": {
+     "black": 0.0662,
+     "blue": 0.1144,
+     "green": 0.3466,
+     "red": 0.4729
+    },
+    "grass": {
+     "black": 0.0003,
+     "blue": 0.0567,
+     "green": 0.667,
+     "red": 0.1426,
+     "white": 0.0904,
+     "yellow": 0.043
+    },
+    "grey-25": {
+     "black": 0.2287,
+     "blue": 0.2617,
+     "green": 0.2769,
+     "red": 0.2326
+    },
+    "grey-50": {
+     "blue": 0.2544,
+     "green": 0.1982,
+     "red": 0.1657,
+     "white": 0.3271,
+     "yellow": 0.0545
+    },
+    "grey-75": {
+     "blue": 0.0512,
+     "green": 0.0405,
+     "red": 0.0381,
+     "white": 0.8555,
+     "yellow": 0.0148
+    },
+    "lemon": {
+     "white": 0.3688,
+     "yellow": 0.6312
+    },
+    "navy": {
+     "black": 0.329,
+     "blue": 0.4798,
+     "green": 0.138,
+     "red": 0.0532
+    },
+    "pink": {
+     "red": 0.239,
+     "white": 0.761
+    },
+    "purple": {
+     "blue": 0.4604,
+     "red": 0.189,
+     "white": 0.3506
+    },
+    "skin": {
+     "red": 0.2214,
+     "white": 0.599,
+     "yellow": 0.1797
+    },
+    "sky": {
+     "blue": 0.33,
+     "white": 0.67
+    },
+    "sunset": {
+     "red": 0.5387,
+     "white": 0.1305,
+     "yellow": 0.3307
+    },
+    "teal": {
+     "blue": 0.2903,
+     "green": 0.3321,
+     "white": 0.3776
+    }
+   },
+   "1.0": {
+    "brick": {
+     "red": 1.0
+    },
+    "brown": {
+     "black": 0.0022,
+     "green": 0.4699,
+     "red": 0.5279
+    },
+    "grass": {
+     "green": 0.844,
+     "yellow": 0.156
+    },
+    "grey-25": {
+     "black": 0.1684,
+     "blue": 0.253,
+     "green": 0.4325,
+     "red": 0.1461
+    },
+    "grey-50": {
+     "blue": 0.0953,
+     "green": 0.2172,
+     "red": 0.1088,
+     "white": 0.5787
+    },
+    "grey-75": {
+     "white": 1.0
+    },
+    "lemon": {
+     "white": 0.2928,
+     "yellow": 0.7072
+    },
+    "navy": {
+     "black": 0.0472,
+     "blue": 0.9528
+    },
+    "pink": {
+     "white": 1.0
+    },
+    "purple": {
+     "blue": 0.3134,
+     "red": 0.0071,
+     "white": 0.6796
+    },
+    "skin": {
+     "white": 0.7217,
+     "yellow": 0.2783
+    },
+    "sky": {
+     "white": 1.0
+    },
+    "sunset": {
+     "red": 0.5857,
+     "yellow": 0.4143
+    },
+    "teal": {
+     "blue": 0.0461,
+     "green": 0.1444,
+     "white": 0.8095
+    }
+   }
+  },
+  "impression-4.0": {
+   "0.0": {
+    "brick": {
+     "black": 0.182,
+     "blue": 0.1862,
+     "green": 0.0011,
+     "orange": 0.4862,
+     "red": 0.1393,
+     "white": 0.0052
+    },
+    "brown": {
+     "black": 0.3036,
+     "blue": 0.1775,
+     "green": 0.0856,
+     "orange": 0.3849,
+     "red": 0.0343,
+     "white": 0.014,
+     "yellow": 0.0001
+    },
+    "grass": {
+     "black": 0.091,
+     "blue": 0.2035,
+     "green": 0.389,
+     "orange": 0.2535,
+     "red": 0.0015,
+     "white": 0.0262,
+     "yellow": 0.0354
+    },
+    "grey-25": {
+     "black": 0.386,
+     "blue": 0.2386,
+     "green": 0.1236,
+     "orange": 0.2125,
+     "red": 0.0322,
+     "white": 0.0072
+    },
+    "grey-50": {
+     "black": 0.0751,
+     "blue": 0.3594,
+     "green": 0.0627,
+     "orange": 0.1418,
+     "red": 0.0025,
+     "white": 0.1411,
+     "yellow": 0.2174
+    },
+    "grey-75": {
+     "black": 0.0103,
+     "blue": 0.1825,
+     "green": 0.053,
+     "orange": 0.1238,
+     "red": 0.0002,
+     "white": 0.5678,
+     "yellow": 0.0624
+    },
+    "lemon": {
+     "green": 0.0544,
+     "orange": 0.2125,
+     "white": 0.3908,
+     "yellow": 0.3423
+    },
+    "navy": {
+     "black": 0.4395,
+     "blue": 0.3493,
+     "green": 0.0962,
+     "orange": 0.098,
+     "red": 0.0153,
+     "white": 0.0017
+    },
+    "pink": {
+     "blue": 0.1106,
+     "orange": 0.0144,
+     "red": 0.2418,
+     "white": 0.6332
+    },
+    "purple": {
+     "black": 0.0104,
+     "blue": 0.4813,
+     "orange": 0.2558,
+     "red": 0.0776,
+     "white": 0.1749
+    },
+    "skin": {
+     "black": 0.0028,
+     "blue": 0.1148,
+     "orange": 0.4375,
+     "red": 0.0061,
+     "white": 0.4324,
+     "yellow": 0.0064
+    },
+    "sky": {
+     "blue": 0.3778,
+     "green": 0.1249,
+     "white": 0.4973
+    },
+    "sunset": {
+     "black": 0.0036,
+     "blue": 0.056,
+     "orange": 0.5487,
+     "red": 0.2198,
+     "white": 0.1719
+    },
+    "teal": {
+     "black": 0.0001,
+     "blue": 0.4176,
+     "green": 0.4173,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.1403,
+     "blue": 0.101,
+     "green": 0.0305,
+     "orange": 0.3647,
+     "red": 0.3635
+    },
+    "brown": {
+     "black": 0.2612,
+     "blue": 0.1101,
+     "green": 0.1826,
+     "orange": 0.2585,
+     "red": 0.1876
+    },
+    "grass": {
+     "black": 0.0003,
+     "blue": 0.1502,
+     "green": 0.59,
+     "orange": 0.1493,
+     "white": 0.0106,
+     "yellow": 0.0996
+    },
+    "grey-25": {
+     "black": 0.3861,
+     "blue": 0.2202,
+     "green": 0.2019,
+     "orange": 0.0663,
+     "red": 0.1255
+    },
+    "grey-50": {
+     "black": 0.008,
+     "blue": 0.3786,
+     "green": 0.1305,
+     "orange": 0.1959,
+     "red": 0.0007,
+     "white": 0.1776,
+     "yellow": 0.1087
+    },
+    "grey-75": {
+     "blue": 0.1918,
+     "green": 0.0632,
+     "orange": 0.1023,
+     "white": 0.5847,
+     "yellow": 0.0579
+    },
+    "lemon": {
+     "orange": 0.0091,
+     "white": 0.2908,
+     "yellow": 0.7001
+    },
+    "navy": {
+     "black": 0.492,
+     "blue": 0.4201,
+     "green": 0.0872,
+     "red": 0.0007
+    },
+    "pink": {
+     "orange": 0.0073,
+     "red": 0.4147,
+     "white": 0.578
+    },
+    "purple": {
+     "blue": 0.5073,
+     "orange": 0.0038,
+     "red": 0.2429,
+     "white": 0.246
+    },
+    "skin": {
+     "blue": 0.0434,
+     "orange": 0.4299,
+     "red": 0.0686,
+     "white": 0.4443,
+     "yellow": 0.0138
+    },
+    "sky": {
+     "blue": 0.5,
+     "white": 0.5
+    },
+    "sunset": {
+     "orange": 0.7159,
+     "red": 0.1832,
+     "white": 0.1009
+    },
+    "teal": {
+     "blue": 0.3231,
+     "green": 0.5586,
+     "white": 0.1183
+    }
+   },
+   "1.0": {
+    "brick": {
+     "orange": 0.0018,
+     "red": 0.9982
+    },
+    "brown": {
+     "black": 0.0534,
+     "green": 0.4238,
+     "orange": 0.0129,
+     "red": 0.5099
+    },
+    "grass": {
+     "green": 0.844,
+     "yellow": 0.156
+    },
+    "grey-25": {
+     "black": 0.5745,
+     "blue": 0.0461,
+     "green": 0.3218,
+     "red": 0.0575
+    },
+    "grey-50": {
+     "blue": 0.3544,
+     "green": 0.2355,
+     "orange": 0.115,
+     "red": 0.0013,
+     "white": 0.2561,
+     "yellow": 0.0378
+    },
+    "grey-75": {
+     "blue": 0.1496,
+     "green": 0.1319,
+     "orange": 0.0664,
+     "white": 0.606,
+     "yellow": 0.046
+    },
+    "lemon": {
+     "white": 0.1541,
+     "yellow": 0.8459
+    },
+    "navy": {
+     "black": 0.1274,
+     "blue": 0.8726
+    },
+    "pink": {
+     "orange": 0.0343,
+     "red": 0.4706,
+     "white": 0.4951
+    },
+    "purple": {
+     "blue": 0.3504,
+     "orange": 0.0014,
+     "red": 0.5761,
+     "white": 0.0722
+    },
+    "skin": {
+     "orange": 0.4831,
+     "white": 0.3656,
+     "yellow": 0.1514
+    },
+    "sky": {
+     "blue": 0.2655,
+     "green": 0.2345,
+     "white": 0.5
+    },
+    "sunset": {
+     "orange": 0.8326,
+     "yellow": 0.1674
+    },
+    "teal": {
+     "green": 0.9948,
+     "white": 0.0052
+    }
+   }
+  },
+  "impression-4.0-spectra6": {
+   "0.0": {
+    "brick": {
+     "black": 0.2019,
+     "blue": 0.1122,
+     "green": 0.0552,
+     "red": 0.4153,
+     "white": 0.0794,
+     "yellow": 0.136
+    },
+    "brown": {
+     "black": 0.2624,
+     "blue": 0.1594,
+     "green": 0.1461,
+     "red": 0.2671,
+     "white": 0.0318,
+     "yellow": 0.1332
+    },
+    "grass": {
+     "black": 0.1965,
+     "blue": 0.1437,
+     "green": 0.3462,
+     "red": 0.07,
+     "white": 0.0871,
+     "yellow": 0.1565
+    },
+    "grey-25": {
+     "black": 0.7551,
+     "red": 0.0001,
+     "white": 0.2448
+    },
+    "grey-50": {
+     "black": 0.4921,
+     "blue": 0.0058,
+     "green": 0.0013,
+     "red": 0.0012,
+     "white": 0.4951,
+     "yellow": 0.0046
+    },
+    "grey-75": {
+     "black": 0.2159,
+     "blue": 0.029,
+     "green": 0.0003,
+     "red": 0.0002,
+     "white": 0.7261,
+     "yellow": 0.0284
+    },
+    "lemon": {
+     "black": 0.0047,
+     "blue": 0.0063,
+     "green": 0.0437,
+     "red": 0.0821,
+     "white": 0.3847,
+     "yellow": 0.4785
+    },
+    "navy": {
+     "black": 0.4284,
+     "blue": 0.3403,
+     "green": 0.1187,
+     "red": 0.0788,
+     "white": 0.0109,
+     "yellow": 0.023
+    },
+    "pink": {
+     "blue": 0.1031,
+     "red": 0.2569,
+     "white": 0.64
+    },
+    "purple": {
+     "black": 0.08,
+     "blue": 0.4109,
+     "green": 0.0007,
+     "red": 0.1959,
+     "white": 0.2555,
+     "yellow": 0.0571
+    },
+    "skin": {
+     "black": 0.0316,
+     "blue": 0.053,
+     "green": 0.0339,
+     "red": 0.2374,
+     "white": 0.495,
+     "yellow": 0.1492
+    },
+    "sky": {
+     "blue": 0.3784,
+     "green": 0.1252,
+     "white": 0.4964
+    },
+    "sunset": {
+     "black": 0.0225,
+     "blue": 0.02,
+     "green": 0.0126,
+     "red": 0.4862,
+     "white": 0.2113,
+     "yellow": 0.2475
+    },
+    "teal": {
+     "blue": 0.4176,
+     "green": 0.4174,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.0027,
+     "blue": 0.069,
+     "green": 0.1837,
+     "red": 0.6978,
+     "white": 0.0175,
+     "yellow": 0.0293
+    },
+    "brown": {
+     "black": 0.0662,
+     "blue": 0.1144,
+     "green": 0.3466,
+     "red": 0.4729
+    },
+    "grass": {
+     "black": 0.0003,
+     "blue": 0.0567,
+     "green": 0.667,
+     "red": 0.1426,
+     "white": 0.0904,
+     "yellow": 0.043
+    },
+    "grey-25": {
+     "black": 0.2287,
+     "blue": 0.2617,
+     "green": 0.2769,
+     "red": 0.2326
+    },
+    "grey-50": {
+     "blue": 0.2544,
+     "green": 0.1982,
+     "red": 0.1657,
+     "white": 0.3271,
+     "yellow": 0.0545
+    },
+    "grey-75": {
+     "blue": 0.0512,
+     "green": 0.0405,
+     "red": 0.0381,
+     "white": 0.8555,
+     "yellow": 0.0148
+    },
+    "lemon": {
+     "white": 0.3688,
+     "yellow": 0.6312
+    },
+    "navy": {
+     "black": 0.329,
+     "blue": 0.4798,
+     "green": 0.138,
+     "red": 0.0532
+    },
+    "pink": {
+     "red": 0.239,
+     "white": 0.761
+    },
+    "purple": {
+     "blue": 0.4604,
+     "red": 0.189,
+     "white": 0.3506
+    },
+    "skin": {
+     "red": 0.2214,
+     "white": 0.599,
+     "yellow": 0.1797
+    },
+    "sky": {
+     "blue": 0.33,
+     "white": 0.67
+    },
+    "sunset": {
+     "red": 0.5387,
+     "white": 0.1305,
+     "yellow": 0.3307
+    },
+    "teal": {
+     "blue": 0.2903,
+     "green": 0.3321,
+     "white": 0.3776
+    }
+   },
+   "1.0": {
+    "brick": {
+     "red": 1.0
+    },
+    "brown": {
+     "black": 0.0022,
+     "green": 0.4699,
+     "red": 0.5279
+    },
+    "grass": {
+     "green": 0.844,
+     "yellow": 0.156
+    },
+    "grey-25": {
+     "black": 0.1684,
+     "blue": 0.253,
+     "green": 0.4325,
+     "red": 0.1461
+    },
+    "grey-50": {
+     "blue": 0.0953,
+     "green": 0.2172,
+     "red": 0.1088,
+     "white": 0.5787
+    },
+    "grey-75": {
+     "white": 1.0
+    },
+    "lemon": {
+     "white": 0.2928,
+     "yellow": 0.7072
+    },
+    "navy": {
+     "black": 0.0472,
+     "blue": 0.9528
+    },
+    "pink": {
+     "white": 1.0
+    },
+    "purple": {
+     "blue": 0.3134,
+     "red": 0.0071,
+     "white": 0.6796
+    },
+    "skin": {
+     "white": 0.7217,
+     "yellow": 0.2783
+    },
+    "sky": {
+     "white": 1.0
+    },
+    "sunset": {
+     "red": 0.5857,
+     "yellow": 0.4143
+    },
+    "teal": {
+     "blue": 0.0461,
+     "green": 0.1444,
+     "white": 0.8095
+    }
+   }
+  },
+  "impression-5.7": {
+   "0.0": {
+    "brick": {
+     "black": 0.182,
+     "blue": 0.1862,
+     "green": 0.0011,
+     "orange": 0.4862,
+     "red": 0.1393,
+     "white": 0.0052
+    },
+    "brown": {
+     "black": 0.3036,
+     "blue": 0.1775,
+     "green": 0.0856,
+     "orange": 0.3849,
+     "red": 0.0343,
+     "white": 0.014,
+     "yellow": 0.0001
+    },
+    "grass": {
+     "black": 0.091,
+     "blue": 0.2035,
+     "green": 0.389,
+     "orange": 0.2535,
+     "red": 0.0015,
+     "white": 0.0262,
+     "yellow": 0.0354
+    },
+    "grey-25": {
+     "black": 0.386,
+     "blue": 0.2386,
+     "green": 0.1236,
+     "orange": 0.2125,
+     "red": 0.0322,
+     "white": 0.0072
+    },
+    "grey-50": {
+     "black": 0.0751,
+     "blue": 0.3594,
+     "green": 0.0627,
+     "orange": 0.1418,
+     "red": 0.0025,
+     "white": 0.1411,
+     "yellow": 0.2174
+    },
+    "grey-75": {
+     "black": 0.0103,
+     "blue": 0.1825,
+     "green": 0.053,
+     "orange": 0.1238,
+     "red": 0.0002,
+     "white": 0.5678,
+     "yellow": 0.0624
+    },
+    "lemon": {
+     "green": 0.0544,
+     "orange": 0.2125,
+     "white": 0.3908,
+     "yellow": 0.3423
+    },
+    "navy": {
+     "black": 0.4395,
+     "blue": 0.3493,
+     "green": 0.0962,
+     "orange": 0.098,
+     "red": 0.0153,
+     "white": 0.0017
+    },
+    "pink": {
+     "blue": 0.1106,
+     "orange": 0.0144,
+     "red": 0.2418,
+     "white": 0.6332
+    },
+    "purple": {
+     "black": 0.0104,
+     "blue": 0.4813,
+     "orange": 0.2558,
+     "red": 0.0776,
+     "white": 0.1749
+    },
+    "skin": {
+     "black": 0.0028,
+     "blue": 0.1148,
+     "orange": 0.4375,
+     "red": 0.0061,
+     "white": 0.4324,
+     "yellow": 0.0064
+    },
+    "sky": {
+     "blue": 0.3778,
+     "green": 0.1249,
+     "white": 0.4973
+    },
+    "sunset": {
+     "black": 0.0036,
+     "blue": 0.056,
+     "orange": 0.5487,
+     "red": 0.2198,
+     "white": 0.1719
+    },
+    "teal": {
+     "black": 0.0001,
+     "blue": 0.4176,
+     "green": 0.4173,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.1403,
+     "blue": 0.101,
+     "green": 0.0305,
+     "orange": 0.3647,
+     "red": 0.3635
+    },
+    "brown": {
+     "black": 0.2612,
+     "blue": 0.1101,
+     "green": 0.1826,
+     "orange": 0.2585,
+     "red": 0.1876
+    },
+    "grass": {
+     "black": 0.0003,
+     "blue": 0.1502,
+     "green": 0.59,
+     "orange": 0.1493,
+     "white": 0.0106,
+     "yellow": 0.0996
+    },
+    "grey-25": {
+     "black": 0.3861,
+     "blue": 0.2202,
+     "green": 0.2019,
+     "orange": 0.0663,
+     "red": 0.1255
+    },
+    "grey-50": {
+     "black": 0.008,
+     "blue": 0.3786,
+     "green": 0.1305,
+     "orange": 0.1959,
+     "red": 0.0007,
+     "white": 0.1776,
+     "yellow": 0.1087
+    },
+    "grey-75": {
+     "blue": 0.1918,
+     "green": 0.0632,
+     "orange": 0.1023,
+     "white": 0.5847,
+     "yellow": 0.0579
+    },
+    "lemon": {
+     "orange": 0.0091,
+     "white": 0.2908,
+     "yellow": 0.7001
+    },
+    "navy": {
+     "black": 0.492,
+     "blue": 0.4201,
+     "green": 0.0872,
+     "red": 0.0007
+    },
+    "pink": {
+     "orange": 0.0073,
+     "red": 0.4147,
+     "white": 0.578
+    },
+    "purple": {
+     "blue": 0.5073,
+     "orange": 0.0038,
+     "red": 0.2429,
+     "white": 0.246
+    },
+    "skin": {
+     "blue": 0.0434,
+     "orange": 0.4299,
+     "red": 0.0686,
+     "white": 0.4443,
+     "yellow": 0.0138
+    },
+    "sky": {
+     "blue": 0.5,
+     "white": 0.5
+    },
+    "sunset": {
+     "orange": 0.7159,
+     "red": 0.1832,
+     "white": 0.1009
+    },
+    "teal": {
+     "blue": 0.3231,
+     "green": 0.5586,
+     "white": 0.1183
+    }
+   },
+   "1.0": {
+    "brick": {
+     "orange": 0.0018,
+     "red": 0.9982
+    },
+    "brown": {
+     "black": 0.0534,
+     "green": 0.4238,
+     "orange": 0.0129,
+     "red": 0.5099
+    },
+    "grass": {
+     "green": 0.844,
+     "yellow": 0.156
+    },
+    "grey-25": {
+     "black": 0.5745,
+     "blue": 0.0461,
+     "green": 0.3218,
+     "red": 0.0575
+    },
+    "grey-50": {
+     "blue": 0.3544,
+     "green": 0.2355,
+     "orange": 0.115,
+     "red": 0.0013,
+     "white": 0.2561,
+     "yellow": 0.0378
+    },
+    "grey-75": {
+     "blue": 0.1496,
+     "green": 0.1319,
+     "orange": 0.0664,
+     "white": 0.606,
+     "yellow": 0.046
+    },
+    "lemon": {
+     "white": 0.1541,
+     "yellow": 0.8459
+    },
+    "navy": {
+     "black": 0.1274,
+     "blue": 0.8726
+    },
+    "pink": {
+     "orange": 0.0343,
+     "red": 0.4706,
+     "white": 0.4951
+    },
+    "purple": {
+     "blue": 0.3504,
+     "orange": 0.0014,
+     "red": 0.5761,
+     "white": 0.0722
+    },
+    "skin": {
+     "orange": 0.4831,
+     "white": 0.3656,
+     "yellow": 0.1514
+    },
+    "sky": {
+     "blue": 0.2655,
+     "green": 0.2345,
+     "white": 0.5
+    },
+    "sunset": {
+     "orange": 0.8326,
+     "yellow": 0.1674
+    },
+    "teal": {
+     "green": 0.9948,
+     "white": 0.0052
+    }
+   }
+  },
+  "impression-7.3": {
+   "0.0": {
+    "brick": {
+     "black": 0.182,
+     "blue": 0.1862,
+     "green": 0.0011,
+     "orange": 0.4862,
+     "red": 0.1393,
+     "white": 0.0052
+    },
+    "brown": {
+     "black": 0.3036,
+     "blue": 0.1775,
+     "green": 0.0856,
+     "orange": 0.3849,
+     "red": 0.0343,
+     "white": 0.014,
+     "yellow": 0.0001
+    },
+    "grass": {
+     "black": 0.091,
+     "blue": 0.2035,
+     "green": 0.389,
+     "orange": 0.2535,
+     "red": 0.0015,
+     "white": 0.0262,
+     "yellow": 0.0354
+    },
+    "grey-25": {
+     "black": 0.386,
+     "blue": 0.2386,
+     "green": 0.1236,
+     "orange": 0.2125,
+     "red": 0.0322,
+     "white": 0.0072
+    },
+    "grey-50": {
+     "black": 0.0751,
+     "blue": 0.3594,
+     "green": 0.0627,
+     "orange": 0.1418,
+     "red": 0.0025,
+     "white": 0.1411,
+     "yellow": 0.2174
+    },
+    "grey-75": {
+     "black": 0.0103,
+     "blue": 0.1825,
+     "green": 0.053,
+     "orange": 0.1238,
+     "red": 0.0002,
+     "white": 0.5678,
+     "yellow": 0.0624
+    },
+    "lemon": {
+     "green": 0.0544,
+     "orange": 0.2125,
+     "white": 0.3908,
+     "yellow": 0.3423
+    },
+    "navy": {
+     "black": 0.4395,
+     "blue": 0.3493,
+     "green": 0.0962,
+     "orange": 0.098,
+     "red": 0.0153,
+     "white": 0.0017
+    },
+    "pink": {
+     "blue": 0.1106,
+     "orange": 0.0144,
+     "red": 0.2418,
+     "white": 0.6332
+    },
+    "purple": {
+     "black": 0.0104,
+     "blue": 0.4813,
+     "orange": 0.2558,
+     "red": 0.0776,
+     "white": 0.1749
+    },
+    "skin": {
+     "black": 0.0028,
+     "blue": 0.1148,
+     "orange": 0.4375,
+     "red": 0.0061,
+     "white": 0.4324,
+     "yellow": 0.0064
+    },
+    "sky": {
+     "blue": 0.3778,
+     "green": 0.1249,
+     "white": 0.4973
+    },
+    "sunset": {
+     "black": 0.0036,
+     "blue": 0.056,
+     "orange": 0.5487,
+     "red": 0.2198,
+     "white": 0.1719
+    },
+    "teal": {
+     "black": 0.0001,
+     "blue": 0.4176,
+     "green": 0.4173,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.1684,
+     "blue": 0.1549,
+     "green": 0.0365,
+     "orange": 0.3748,
+     "red": 0.2654
+    },
+    "brown": {
+     "black": 0.2232,
+     "blue": 0.1465,
+     "green": 0.1941,
+     "orange": 0.251,
+     "red": 0.1852
+    },
+    "grass": {
+     "black": 0.001,
+     "blue": 0.1335,
+     "green": 0.5525,
+     "orange": 0.2959,
+     "red": 0.0004,
+     "white": 0.002,
+     "yellow": 0.0148
+    },
+    "grey-25": {
+     "black": 0.3194,
+     "blue": 0.2237,
+     "green": 0.2134,
+     "orange": 0.0958,
+     "red": 0.1476
+    },
+    "grey-50": {
+     "black": 0.0069,
+     "blue": 0.3358,
+     "green": 0.1528,
+     "orange": 0.2722,
+     "red": 0.0116,
+     "white": 0.1444,
+     "yellow": 0.0762
+    },
+    "grey-75": {
+     "blue": 0.1542,
+     "green": 0.0534,
+     "orange": 0.1574,
+     "red": 0.0005,
+     "white": 0.585,
+     "yellow": 0.0495
+    },
+    "lemon": {
+     "green": 0.0268,
+     "orange": 0.1632,
+     "white": 0.3032,
+     "yellow": 0.5068
+    },
+    "navy": {
+     "black": 0.4091,
+     "blue": 0.3678,
+     "green": 0.1257,
+     "orange": 0.0357,
+     "red": 0.0617
+    },
+    "pink": {
+     "blue": 0.0629,
+     "orange": 0.0061,
+     "red": 0.3239,
+     "white": 0.6071
+    },
+    "purple": {
+     "black": 0.0005,
+     "blue": 0.4974,
+     "orange": 0.1047,
+     "red": 0.2046,
+     "white": 0.1927
+    },
+    "skin": {
+     "blue": 0.0755,
+     "orange": 0.4376,
+     "red": 0.0311,
+     "white": 0.4387,
+     "yellow": 0.017
+    },
+    "sky": {
+     "blue": 0.3567,
+     "green": 0.1425,
+     "white": 0.5009
+    },
+    "sunset": {
+     "blue": 0.0245,
+     "orange": 0.5752,
+     "red": 0.2606,
+     "white": 0.1396
+    },
+    "teal": {
+     "blue": 0.3331,
+     "green": 0.4731,
+     "white": 0.1938
+    }
+   },
+   "1.0": {
+    "brick": {
+     "black": 0.1481,
+     "blue": 0.0944,
+     "green": 0.1115,
+     "orange": 0.0246,
+     "red": 0.6213
+    },
+    "brown": {
+     "black": 0.1831,
+     "blue": 0.0439,
+     "green": 0.3304,
+     "orange": 0.062,
+     "red": 0.3806
+    },
+    "grass": {
+     "green": 0.6887,
+     "orange": 0.1209,
+     "yellow": 0.1904
+    },
+    "grey-25": {
+     "black": 0.3009,
+     "blue": 0.164,
+     "green": 0.2982,
+     "orange": 0.0302,
+     "red": 0.2068
+    },
+    "grey-50": {
+     "blue": 0.2743,
+     "green": 0.2132,
+     "orange": 0.2986,
+     "red": 0.0007,
+     "white": 0.156,
+     "yellow": 0.0572
+    },
+    "grey-75": {
+     "blue": 0.1194,
+     "green": 0.0413,
+     "orange": 0.1872,
+     "white": 0.5996,
+     "yellow": 0.0525
+    },
+    "lemon": {
+     "green": 0.0169,
+     "orange": 0.1471,
+     "white": 0.1854,
+     "yellow": 0.6505
+    },
+    "navy": {
+     "black": 0.402,
+     "blue": 0.3899,
+     "green": 0.1348,
+     "orange": 0.0018,
+     "red": 0.0715
+    },
+    "pink": {
+     "orange": 0.0118,
+     "red": 0.4806,
+     "white": 0.5076
+    },
+    "purple": {
+     "blue": 0.514,
+     "orange": 0.0138,
+     "red": 0.2799,
+     "white": 0.1923
+    },
+    "skin": {
+     "blue": 0.0229,
+     "orange": 0.5301,
+     "red": 0.0033,
+     "white": 0.4365,
+     "yellow": 0.0073
+    },
+    "sky": {
+     "blue": 0.4965,
+     "green": 0.0001,
+     "white": 0.5034
+    },
+    "sunset": {
+     "orange": 0.6866,
+     "red": 0.235,
+     "white": 0.0783
+    },
+    "teal": {
+     "blue": 0.2092,
+     "green": 0.5425,
+     "white": 0.2483
+    }
+   }
+  },
+  "impression-7.3-spectra6": {
+   "0.0": {
+    "brick": {
+     "black": 0.2019,
+     "blue": 0.1122,
+     "green": 0.0552,
+     "red": 0.4153,
+     "white": 0.0794,
+     "yellow": 0.136
+    },
+    "brown": {
+     "black": 0.2624,
+     "blue": 0.1594,
+     "green": 0.1461,
+     "red": 0.2671,
+     "white": 0.0318,
+     "yellow": 0.1332
+    },
+    "grass": {
+     "black": 0.1965,
+     "blue": 0.1437,
+     "green": 0.3462,
+     "red": 0.07,
+     "white": 0.0871,
+     "yellow": 0.1565
+    },
+    "grey-25": {
+     "black": 0.7551,
+     "red": 0.0001,
+     "white": 0.2448
+    },
+    "grey-50": {
+     "black": 0.4921,
+     "blue": 0.0058,
+     "green": 0.0013,
+     "red": 0.0012,
+     "white": 0.4951,
+     "yellow": 0.0046
+    },
+    "grey-75": {
+     "black": 0.2159,
+     "blue": 0.029,
+     "green": 0.0003,
+     "red": 0.0002,
+     "white": 0.7261,
+     "yellow": 0.0284
+    },
+    "lemon": {
+     "black": 0.0047,
+     "blue": 0.0063,
+     "green": 0.0437,
+     "red": 0.0821,
+     "white": 0.3847,
+     "yellow": 0.4785
+    },
+    "navy": {
+     "black": 0.4284,
+     "blue": 0.3403,
+     "green": 0.1187,
+     "red": 0.0788,
+     "white": 0.0109,
+     "yellow": 0.023
+    },
+    "pink": {
+     "blue": 0.1031,
+     "red": 0.2569,
+     "white": 0.64
+    },
+    "purple": {
+     "black": 0.08,
+     "blue": 0.4109,
+     "green": 0.0007,
+     "red": 0.1959,
+     "white": 0.2555,
+     "yellow": 0.0571
+    },
+    "skin": {
+     "black": 0.0316,
+     "blue": 0.053,
+     "green": 0.0339,
+     "red": 0.2374,
+     "white": 0.495,
+     "yellow": 0.1492
+    },
+    "sky": {
+     "blue": 0.3784,
+     "green": 0.1252,
+     "white": 0.4964
+    },
+    "sunset": {
+     "black": 0.0225,
+     "blue": 0.02,
+     "green": 0.0126,
+     "red": 0.4862,
+     "white": 0.2113,
+     "yellow": 0.2475
+    },
+    "teal": {
+     "blue": 0.4176,
+     "green": 0.4174,
+     "white": 0.1649
+    }
+   },
+   "0.5": {
+    "brick": {
+     "black": 0.0027,
+     "blue": 0.069,
+     "green": 0.1837,
+     "red": 0.6978,
+     "white": 0.0175,
+     "yellow": 0.0293
+    },
+    "brown": {
+     "black": 0.0662,
+     "blue": 0.1144,
+     "green": 0.3466,
+     "red": 0.4729
+    },
+    "grass": {
+     "black": 0.0003,
+     "blue": 0.0567,
+     "green": 0.667,
+     "red": 0.1426,
+     "white": 0.0904,
+     "yellow": 0.043
+    },
+    "grey-25": {
+     "black": 0.2287,
+     "blue": 0.2617,
+     "green": 0.2769,
+     "red": 0.2326
+    },
+    "grey-50": {
+     "blue": 0.2544,
+     "green": 0.1982,
+     "red": 0.1657,
+     "white": 0.3271,
+     "yellow": 0.0545
+    },
+    "grey-75": {
+     "blue": 0.0512,
+     "green": 0.0405,
+     "red": 0.0381,
+     "white": 0.8555,
+     "yellow": 0.0148
+    },
+    "lemon": {
+     "white": 0.3688,
+     "yellow": 0.6312
+    },
+    "navy": {
+     "black": 0.329,
+     "blue": 0.4798,
+     "green": 0.138,
+     "red": 0.0532
+    },
+    "pink": {
+     "red": 0.239,
+     "white": 0.761
+    },
+    "purple": {
+     "blue": 0.4604,
+     "red": 0.189,
+     "white": 0.3506
+    },
+    "skin": {
+     "red": 0.2214,
+     "white": 0.599,
+     "yellow": 0.1797
+    },
+    "sky": {
+     "blue": 0.33,
+     "white": 0.67
+    },
+    "sunset": {
+     "red": 0.5387,
+     "white": 0.1305,
+     "yellow": 0.3307
+    },
+    "teal": {
+     "blue": 0.2903,
+     "green": 0.3321,
+     "white": 0.3776
+    }
+   },
+   "1.0": {
+    "brick": {
+     "red": 1.0
+    },
+    "brown": {
+     "black": 0.0022,
+     "green": 0.4699,
+     "red": 0.5279
+    },
+    "grass": {
+     "green": 0.844,
+     "yellow": 0.156
+    },
+    "grey-25": {
+     "black": 0.1684,
+     "blue": 0.253,
+     "green": 0.4325,
+     "red": 0.1461
+    },
+    "grey-50": {
+     "blue": 0.0953,
+     "green": 0.2172,
+     "red": 0.1088,
+     "white": 0.5787
+    },
+    "grey-75": {
+     "white": 1.0
+    },
+    "lemon": {
+     "white": 0.2928,
+     "yellow": 0.7072
+    },
+    "navy": {
+     "black": 0.0472,
+     "blue": 0.9528
+    },
+    "pink": {
+     "white": 1.0
+    },
+    "purple": {
+     "blue": 0.3134,
+     "red": 0.0071,
+     "white": 0.6796
+    },
+    "skin": {
+     "white": 0.7217,
+     "yellow": 0.2783
+    },
+    "sky": {
+     "white": 1.0
+    },
+    "sunset": {
+     "red": 0.5857,
+     "yellow": 0.4143
+    },
+    "teal": {
+     "blue": 0.0461,
+     "green": 0.1444,
+     "white": 0.8095
+    }
+   }
+  }
+ },
+ "patch_size": 96,
+ "patches": {
+  "brick": [
+   160,
+   70,
+   50
+  ],
+  "brown": [
+   110,
+   80,
+   50
+  ],
+  "grass": [
+   80,
+   150,
+   60
+  ],
+  "grey-25": [
+   64,
+   64,
+   64
+  ],
+  "grey-50": [
+   128,
+   128,
+   128
+  ],
+  "grey-75": [
+   191,
+   191,
+   191
+  ],
+  "lemon": [
+   240,
+   230,
+   100
+  ],
+  "navy": [
+   30,
+   40,
+   90
+  ],
+  "pink": [
+   240,
+   160,
+   200
+  ],
+  "purple": [
+   130,
+   80,
+   170
+  ],
+  "skin": [
+   224,
+   172,
+   140
+  ],
+  "sky": [
+   120,
+   170,
+   230
+  ],
+  "sunset": [
+   240,
+   120,
+   60
+  ],
+  "teal": [
+   40,
+   150,
+   150
+  ]
+ }
+}
